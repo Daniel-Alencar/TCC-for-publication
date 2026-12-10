@@ -9,7 +9,7 @@ O desenvolvimento de Veículos Aéreos Não Tripulados (VANTs) abriu caminho par
 
 Os VANTs modernos são capazes de operar desde missões simples, guiadas remotamente, até tarefas complexas totalmente automatizadas. O que distingue esses níveis de operacionalidade é o grau de autonomia implementado em seus sistemas embarcados. Segundo a taxonomia proposta em \citep{sholes2007evolution}, os níveis de Autonomy Control Level (ACL) descrevem essa progressão, baseando-se no ciclo OODA: Observar, Orientar, Decidir e Agir — processo que define como um agente percebe o ambiente, interpreta informações e executa ações.
 
-No nível mais baixo de autonomia, o veículo depende integralmente do operador humano, caracterizando teleoperação. Nos níveis mais elevados, funções antes atribuídas ao piloto — como planejamento de trajetórias, avaliação de contingências e tomada de decisão — são executadas de forma independente pelo sistema \citep{dong2004behavior}. Essa evolução é fundamental para operações multiagente, pois a coordenação entre vários veículos exige que cada um deles interprete o ambiente e responda sem depender de controle humano contínuo.
+No nível mais baixo de autonomia, o veículo depende integralmente do operador humano, caracterizando teleoperação. Nos níveis mais elevados, funções antes atribuídas ao piloto — como planejamento de trajetórias, avaliação de contingências e tomada de decisão — são executadas de forma independente pelo sistema \citep{dong2004behavior}. Essa evolução é fundamental para operações multi-agente, pois a coordenação entre vários veículos exige que cada um deles interprete o ambiente e responda sem depender de controle humano contínuo.
 
 \subsubsection{Sistemas Multiagente e Cooperação}
 
@@ -132,7 +132,7 @@ Uma representação esquemática da abordagem Leader–Follower é apresentada n
     \label{fig:leader-follower}
 \end{figure}
 
-Apesar de sua simplicidade, o método é sensível à perda de comunicação ou falha do líder, o que pode comprometer a coesão do grupo. Abordagens mais recentes buscam mitigar essas limitações por meio de múltiplos líderes ou estratégias distribuídas de controle cooperativo.
+Apesar de sua simplicidade, o método é sensível à perda de comunicação ou falha do líder, o que pode comprometer a coesão do grupo. As abordagens mais recentes buscam mitigar essas limitações por meio de múltiplos líderes ou estratégias distribuídas de controle cooperativo.
 
 
 \subsubsection{Virtual Structure}
@@ -296,7 +296,7 @@ em que \(k_p\) e \(k_v\) são ganhos de acoplamento que determinam a velocidade 
 
 ou seja, todos os VANTs convergem para a mesma trajetória e velocidade, atingindo consenso tanto em posição quanto em movimento.
 
-Essa abordagem apresenta uma base teórica sólida e comprovada estabilidade quando o grafo de comunicação é conexo. Sua simplicidade, robustez e escalabilidade tornam o método \textit{Consensus-Based} amplamente utilizado em aplicações de coordenação distribuída, controle de formação e sincronização em redes multiagente \citep{olfati2007consensus, ren2008distributed}.
+Essa abordagem apresenta uma base teórica sólida e comprovada estabilidade quando o grafo de comunicação é conexo. Sua simplicidade, robustez e escalabilidade tornam o método \textit{Consensus-Based} amplamente utilizado em aplicações de coordenação distribuída, controle de formação e sincronização em redes multi-agente \citep{olfati2007consensus, ren2008distributed}.
 
 
 \subsubsection{Artificial Potential Fields}
@@ -418,8 +418,8 @@ A fundamentação teórica apresentada integrou os principais conceitos relacion
 
 Os protocolos de comunicação, como o \textit{MAVLink} e o \textit{ROS/ROS2}, fornecem a base para a interoperabilidade e sincronização entre múltiplos agentes, permitindo a troca de informações de estado e o controle distribuído. Sobre essa infraestrutura, os algoritmos de formação — como os baseados em consenso, comportamento e estruturas virtuais — determinam a dinâmica coletiva dos VANTs, regulando como o grupo se organiza, mantém coesão e responde a perturbações externas. Já as plataformas de simulação, como o \textit{Gazebo} e o \textit{SITL PX4}, tornam possível testar e validar essas estratégias em cenários controlados, antes de sua aplicação em experimentos reais \citep{ouyang2023formation, bu2024advancement, khaliq2021}.
 
-Com base nessa revisão, este trabalho propõe investigar de forma comparativa o desempenho de diferentes algoritmos e arquiteturas de controle de formação em diferentes cenários. O foco não se limita à reprodução de resultados consolidados, mas à análise crítica da aplicabilidade de cada método sob condições diversas — como a presença de obstáculos, variações de topologia de comunicação e ajustes de parâmetros dinâmicos.
+Com base nessa revisão, este trabalho compara o desempenho de diferentes algoritmos de controle de formação em diferentes cenários de simulação. O foco não se limita à reprodução de resultados consolidados, mas à análise crítica da aplicabilidade de cada método em ambientes livres e com obstáculos estáticos, com e sem perturbação de vento.
 
-Além disso, será explorada a hibridização de algoritmos, combinando propriedades de estratégias como \textit{Leader–Follower}, \textit{Consensus-Based} e \textit{Artificial Potential Fields (APF)}. Essa abordagem busca identificar configurações que maximizem a estabilidade da formação e a eficiência da comunicação, sem comprometer a adaptabilidade e a robustez do enxame. O objetivo final é definir uma arquitetura de sistema que permita a coordenação autônoma, eficiente e adaptável de múltiplos drones em diferentes cenários.
+Além disso, explora-se a hibridização de algoritmos por meio de uma estratégia que alterna entre os modos \textit{Virtual Structure} e \textit{Artificial Potential Fields (APF)} (\textit{Switching VS-APF}), buscando conciliar a eficiência computacional e a manutenção geométrica da estrutura virtual com a capacidade de desvio de obstáculos dos campos potenciais. A Seção~\ref{sec:metodologia} descreve como esses algoritmos, e a hibridização entre eles, foram comparados.
 
 
