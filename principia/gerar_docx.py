@@ -642,18 +642,18 @@ title_en = 'Simulation of a control architecture for multi-drone coordination'
 X.append(para(run(title_pt, b=True, sz=24), jc='center'))
 X.append(BLANK)
 if WITH_AUTHORS:
-    AUT = [('Jadsonlee da Silva Sá', 'jadsonlee.sa@univasf.edu.br'),
-           ('Rosalvo Ferreira de Oliveira Neto', 'rosalvo.oliveira@univasf.edu.br'),
-           ('Daniel Alencar Penha Carvalho', 'daniel.apcarvalho@discente.univasf.edu.br')]
+    AUT = [('Jadsonlee da Silva Sá', 'jadsonlee.sa@univasf.edu.br', '0000-0001-5096-2126'),
+           ('Rosalvo Ferreira de Oliveira Neto', 'rosalvo.oliveira@univasf.edu.br', '0000-0002-3290-5539'),
+           ('Daniel Alencar Penha Carvalho', 'daniel.apcarvalho@discente.univasf.edu.br', '0009-0009-2637-5998')]
     c = ''
-    for n, (nome, _) in enumerate(AUT, 1):
+    for n, (nome, _, _) in enumerate(AUT, 1):
         if n > 1: c += run(', ')
         c += run(nome) + run(f'[{n}]', sup=True) + (run('*') if n == 1 else '')
     X.append(para(c, jc='left'))
     X.append(BLANK)
-    for n, (_, mail) in enumerate(AUT, 1):
+    for n, (_, mail, orcid) in enumerate(AUT, 1):
         X.append(para(run(f'[{n}] ', sup=True) + run(f'{mail}. Universidade Federal do Vale do São Francisco (UNIVASF), Juazeiro, Bahia, Brasil. ORCID: ')
-                      + run('https://orcid.org/0009-0009-2637-5998', hl='yellow'), jc='left'))
+                      + run(f'https://orcid.org/{orcid}'), jc='left'))
     X.append(para(run('* autor correspondente'), jc='left'))
     X.append(BLANK)
 
