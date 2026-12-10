@@ -6,7 +6,8 @@ Uso (a partir da raiz do projeto):
 Caminhos de saída relativos são gravados dentro de principia/. O modelo da revista
 ("Revista Principia.docx") também é lido de principia/.
 
-Lê da raiz do projeto sbcreviews-pt.tex (título, resumos, palavras-chave), refs.bib e images/;
+Lê sbcreviews-pt.tex (título, resumos, palavras-chave) de principia/ se existir, senão da raiz;
+refs.bib e images/ vêm da raiz;
 os capítulos vêm de principia/parts/part1..6.tex (arquivos ausentes são ignorados).
 Requer o pandoc (converte as equações LaTeX em equações do Word).
 
@@ -59,7 +60,8 @@ def read_group(s, i, open_='{', close='}'):
         j += 1
     raise ValueError('grupo não fechado: ' + s[i:i+60])
 
-main = strip_comments(open(os.path.join(PROJ, 'sbcreviews-pt.tex'), encoding='utf8').read())
+MAIN_TEX = next(p for p in (os.path.join(HERE, 'sbcreviews-pt.tex'), os.path.join(PROJ, 'sbcreviews-pt.tex')) if os.path.exists(p))
+main = strip_comments(open(MAIN_TEX, encoding='utf8').read())
 def env(src, name):
     m = re.search(r'\\begin\{' + re.escape(name) + r'\}(.*?)\\end\{' + re.escape(name) + r'\}', src, re.S)
     return ' '.join(m.group(1).split())
@@ -426,8 +428,6 @@ def ref_authors(e):
     if 'org' in au[0]: return [('t', au[0]['org'].upper(), 0, 0, None)]
     s = '; '.join(f"{x['last'].upper()}, {x['ini']}" for x in au)
     out = [('t', s, 0, 0, None)]
-    if e['_others']:
-        out.append(('t', '; [completar com todos os autores]', 0, 0, 'yellow'))
     return out
 
 def sep_after_authors(e):
@@ -680,7 +680,7 @@ for blk in blocks:
     elif t == 'p':
         X.append(para(runs_xml(blk[1]), first=not blk[2]))
     elif t == 'li':
-        X.append(para(run(blk[1]) + run('\t') + runs_xml(blk[2]),
+        X.append(para(run(blk[1]) + f'<w:r>{rpr()}<w:tab/></w:r>' + runs_xml(blk[2]),
                       tabs='<w:tabs><w:tab w:val="left" w:pos="851"/></w:tabs>', ind='<w:ind w:left="851" w:hanging="284"/>'))
     elif t == 'eq':
         X.append(eq_xml(blk[1]))
@@ -694,10 +694,10 @@ for blk in blocks:
 def placeholder_section(title, text_runs):
     X.append(BLANK); X.append(para(run(title, b=True), keep=True)); X.append(para(text_runs))
 
-placeholder_section('Financiamento', run('[Informar as fontes e os números de processo do financiamento ou declarar: “Esta pesquisa não recebeu financiamento”.]', hl='yellow'))
-placeholder_section('Conflito de interesses', run('Os autores declaram não haver conflito de interesses.', hl='yellow'))
+placeholder_section('Financiamento', run('Não houve financiamento para este projeto.'))
+placeholder_section('Conflito de interesses', run('Os autores declaram não haver conflito de interesses.'))
 if WITH_AUTHORS:
-    placeholder_section('Nota', run('Este artigo é derivado do Trabalho de Conclusão de Curso de Daniel Alencar Penha Carvalho, da Universidade Federal do Vale do São Francisco (UNIVASF), disponível em: ') + run('[endereço eletrônico do trabalho no repositório institucional]', hl='yellow') + run('.'))
+    placeholder_section('Nota', run('Este artigo é derivado da ideia do Trabalho de Conclusão de Curso de Daniel Alencar Penha Carvalho, da Universidade Federal do Vale do São Francisco (UNIVASF).'))
     placeholder_section('Contribuições ao artigo', run('[Preencher conforme a Declaração sobre as diretrizes da Revista Principia – Documento Suplementar.]', hl='yellow'))
 
 X.append(BLANK); X.append(para(run('Referências', b=True), keep=True))
