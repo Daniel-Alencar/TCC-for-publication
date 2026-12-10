@@ -162,7 +162,7 @@ CITED = []         # ordem de citação
 def text_fix(t):
     t = t.replace('``', '“').replace("''", '”').replace('---', '—').replace('--', '–')
     t = t.replace('~', '\u00a0').replace('\\%', '%').replace('\\&', '&').replace('\\_', '_')
-    t = t.replace('\\ldots', '…').replace('\\checkmark', '✓').replace('\\,', '\u2009')
+    t = t.replace('\\ldots', '…').replace('\\checkmark', 'Sim').replace('\\,', '\u2009')
     return t
 
 def inline(s, b=False, i=False):
@@ -379,7 +379,10 @@ def convert_math():
         if len(mm) != 1:
             raise SystemExit(f'falha na conversão da equação {n}: {MATH[n][0]!r}')
         o = re.sub(r'(<m:mcJc [^>]*/>)(<m:count [^>]*/>)', r'\2\1', mm[0])
-        res.append(re.sub(r'(<m:nor ?/>)<m:sty [^>]*/>', r'\1', o))
+        o = re.sub(r'(<m:nor ?/>)<m:sty [^>]*/>', r'\1', o)
+        # texto normal (\text{}) em Times New Roman, e não no Arial padrão do modelo
+        tnr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/></w:rPr>'
+        res.append(re.sub(r'(<m:rPr>\s*<m:nor ?/>\s*</m:rPr>)', lambda m: m.group(1) + tnr, o))
     shutil.rmtree(tmp)
     return res
 OMML = convert_math()
